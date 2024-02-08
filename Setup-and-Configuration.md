@@ -55,6 +55,8 @@ Hostname `0.0.0.0` makes the server available from the internet.
 Make sure, that the `PORT` is not already in used, and you open at in the firewall.  
 On Linux you can use `ufw` with `$ sudo ufw open <PORT>/tcp`
 
+There are also other values in the config file, but they are not necessary to change when running the backend.  
+Refer to the comments in the file for detailed explanation about their effect.
 With setting up these values you can run the backend.
 
 #### creating an admin user

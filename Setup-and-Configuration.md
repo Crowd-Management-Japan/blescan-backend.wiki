@@ -39,3 +39,43 @@ To mark commands for the command line they will start with a `$` (which has not 
   After that you can copy it to the systemd folder with `$ sudo cp etc/blescan-backend.service /lib/systemd/system/`.  
   With `$ sudo systemctl enable blescan-backend.service` it will be set to autostart when booting.
   Either reboot or start it with `$ sudo systemctl start blescan-backend.service`
+
+
+## Configuration
+
+Configuration can be split into two parts: Configuration of the server itself and changing the default configuration of the raspberry blescan.
+
+### Server Configuration
+
+Before starting the server you should edit the file `config.py`. 
+It defines the `hostname`, `port` and `IP-address` which will be used to fill up variables when sending to raspberries.  
+Hostname `0.0.0.0` makes the server available from the internet.  
+`SERVER_IP` should match the IP of the server. Together with `PORT` it is the server url that is saved in the raspberries.
+
+Make sure, that the `PORT` is not already in used, and you open at in the firewall.  
+On Linux you can use `ufw` with `$ sudo ufw open <PORT>/tcp`
+
+With setting up these values you can run the backend.
+
+#### creating an admin user
+
+The server is basically a simple Flask-API.
+To protect some sensitive parts (i.e. changing the configuration of raspberries) you have to log into an admin user first.
+To be able to log into an admin user, you will have to create one first.  
+After activating the virtual env, run `$ flas --app blescan createadmin`.
+Then a prompt for username and password will appear.
+
+
+### Blescan Installation
+
+You can see and edit `etc/install_script.txt` to change specific parts for the raspberry installation.
+This file will be downloaded and executed by raspberries, when requesting the installation script.
+It fills in the server url with the in `config.py` specified IP address and port.
+
+### Default blescan config
+
+The file `etc/default_config.ini` is served to the raspberries when requesting the current configuration.  
+It contains variables (`$XYZ`) that will be filled with values entered at the configuration page.  
+But the interface does not (yet) contain all values. For example `internet_for_counting` is always 1, because we want it to be used everytime when it is available. So is the xbee `port` and `baud_rate` a fixed value and the storage paths are constant aswell. 
+Edit these values for your needs.  
+For detailed information about the config values see the corresponding entry in the [blescan wiki](https://github.com/Crowd-Management-Japan/blescan) (TODO set correct link).

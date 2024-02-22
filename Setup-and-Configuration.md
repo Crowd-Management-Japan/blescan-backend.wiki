@@ -80,4 +80,4 @@ The file `etc/default_config.ini` is served to the raspberries when requesting t
 It contains variables (`$XYZ`) that will be filled with values entered at the configuration page.  
 But the interface does not (yet) contain all values. For example `internet_for_counting` is always 1, because we want it to be used everytime when it is available. So is the xbee `port` and `baud_rate` a fixed value and the storage paths are constant aswell. 
 Edit these values for your needs.  
-For detailed information about the config values see the corresponding entry in the [blescan wiki](https://github.com/Crowd-Management-Japan/blescan) (TODO set correct link).
+For detailed information about the config values see the corresponding entry in the [blescan wiki](https://github.com/Crowd-Management-Japan/blescan/wiki/Configuration).
